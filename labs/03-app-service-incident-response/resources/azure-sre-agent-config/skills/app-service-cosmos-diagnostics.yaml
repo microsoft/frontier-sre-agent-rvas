@@ -1,0 +1,15 @@
+api_version: azuresre.ai/v1
+kind: Skill
+metadata:
+  name: app-service-cosmos-diagnostics
+spec:
+  description: Triage incidents on a .NET API on Azure App Service backed by Azure Cosmos DB. Covers high plan CPU, failing health checks caused by Cosmos DB connectivity (for example public network access disabled), and high request latency, using Azure Monitor metrics, Application Insights, the Activity Log and Azure CLI.
+  files:
+    - ./app-service-cosmos-diagnostics.md
+    - ./app-service-cosmos-diagnostics/references/commands.md
+  tools:
+    - RunAzCliReadCommands
+    - RunAzCliWriteCommands
+    - QueryLogAnalyticsByWorkspaceId
+    - QueryAppInsightsByResourceId
+    - GetAzCliHelp

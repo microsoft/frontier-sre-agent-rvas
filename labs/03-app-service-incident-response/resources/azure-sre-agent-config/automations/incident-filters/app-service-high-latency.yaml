@@ -1,0 +1,15 @@
+# High latency response plan (Challenge 04). Matches the "App Service High Latency" alert (Sev2).
+# Review mode: the agent investigates, then asks for approval before it changes anything.
+api_version: azuresre.ai/v1
+kind: IncidentFilter
+metadata:
+  name: app-service-high-latency
+spec:
+  incidentPlatform: AzMonitor
+  isEnabled: true
+  priorities:
+    - Sev2
+  titleContains: "High Latency"
+  handlingAgent: app-service-incident-handler
+  agentMode: Review
+  maxAutomatedInvestigationAttempts: 2

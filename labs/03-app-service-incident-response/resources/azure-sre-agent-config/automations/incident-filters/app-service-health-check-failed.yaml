@@ -1,0 +1,15 @@
+# Health check response plan (Challenge 03). Matches the "App Service Health Check Failed" alert (Sev1).
+# Review mode: the agent investigates, then asks for approval before it changes anything.
+api_version: azuresre.ai/v1
+kind: IncidentFilter
+metadata:
+  name: app-service-health-check-failed
+spec:
+  incidentPlatform: AzMonitor
+  isEnabled: true
+  priorities:
+    - Sev1
+  titleContains: "Health Check Failed"
+  handlingAgent: app-service-incident-handler
+  agentMode: Review
+  maxAutomatedInvestigationAttempts: 2

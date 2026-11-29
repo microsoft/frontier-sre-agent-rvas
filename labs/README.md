@@ -6,6 +6,7 @@ Each folder here is one lab. The Scenario page and the Labs menu are generated f
 |---|---|
 | [Azure Operations](01-azure-operations/README.md) | Configure an Azure SRE Agent, investigate incidents and remediate autonomously. |
 | [SQL Server DBA](02-sql-server-dba/README.md) | Read-only SQL Server investigations through a hardened MCP server. |
+| [App Service Incident Response](03-app-service-incident-response/README.md) | Reactive incident response on App Service and Cosmos DB: high CPU, public access disabled and high latency. |
 
 ## Layout
 

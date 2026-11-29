@@ -1,0 +1,11 @@
+id: 03-app-service-incident-response
+title: App Service Incident Response
+summary: Let Azure SRE Agent react to Azure Monitor alerts on a .NET API running on App Service with Cosmos DB, and investigate high CPU, a Cosmos DB network change and high latency.
+accent: '#0ea5e9'
+order: 3
+prefix: RIR
+highlights:
+- Alert to resolution
+- App Service + Cosmos DB
+- Review mode
+- Three fault types

@@ -1,0 +1,9 @@
+# Connect Azure Monitor as the incident management platform for this agent.
+# Applied via ARM PATCH on the Microsoft.App/agents resource; incident filters need it first.
+api_version: azuresre.ai/v1
+kind: IncidentPlatform
+metadata:
+  name: azmonitor
+spec:
+  platformType: AzMonitor
+  connectionName: azmonitor

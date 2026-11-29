@@ -1,0 +1,15 @@
+# High CPU response plan (Challenge 02). Matches the "App Service High CPU" alert (Sev2).
+# Review mode: the agent investigates, then asks for approval before it changes anything.
+api_version: azuresre.ai/v1
+kind: IncidentFilter
+metadata:
+  name: app-service-high-cpu
+spec:
+  incidentPlatform: AzMonitor
+  isEnabled: true
+  priorities:
+    - Sev2
+  titleContains: "High CPU"
+  handlingAgent: app-service-incident-handler
+  agentMode: Review
+  maxAutomatedInvestigationAttempts: 2
