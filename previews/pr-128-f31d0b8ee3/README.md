@@ -13,6 +13,7 @@ investigate:
 |---|---:|---|
 | [Azure Operations](#azure-operations-track) | 20 | Agent fundamentals, Azure observability, autonomous incident response, and FinOps |
 | [SQL Server DBA](#sql-server-dba-track) | 10 | Read-only database discovery, Query Store, waits, blocking, query-performance diagnostics, and a build-your-own capstone |
+| [App Service Incident Response](#app-service-incident-response-track) | 5 | Reactive incident response on App Service and Cosmos DB: high CPU, public access disabled and high latency |
 
 Open `web/index.html` in a browser for the [Scenario Explorer](web/index.html), a searchable library of Azure SRE Agent use cases, from ideas to built agents, generated from the folders in [usecases/](usecases/README.md). The labs are in `web/labs.html`. To add one, run
 `usecases/_framework/usecases.sh new <domain> <slug>`, fill in the files, then run `usecases/_framework/usecases.sh validate`.
@@ -73,10 +74,18 @@ The MCP server code, SQL setup, workloads, custom-agent assets, and secure
 deployment guide are under
 [`labs/02-sql-server-dba/resources/sql-server-mcp/`](labs/02-sql-server-dba/resources/sql-server-mcp/README.md).
 
+### App Service Incident Response track
+
+Five challenges put Azure SRE Agent on the receiving end of Azure Monitor alerts for a .NET API on App Service backed by Cosmos DB. You break it three ways (high CPU, Cosmos DB public access disabled, high latency), review the agent's investigation and approve the fix.
+
+See [labs/03-app-service-incident-response/README.md](labs/03-app-service-incident-response/README.md) for the challenge list.
+
 **Labs:** see [labs/01-azure-operations/README.md](labs/01-azure-operations/README.md) for the Azure Operations
-guides and
+guides,
 [labs/02-sql-server-dba/README.md](labs/02-sql-server-dba/README.md) for the SQL
-Server DBA guides.
+Server DBA guides and
+[labs/03-app-service-incident-response/README.md](labs/03-app-service-incident-response/README.md)
+for the App Service incident response guides.
 
 ## Requirements
 
