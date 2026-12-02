@@ -61,6 +61,25 @@
     document.addEventListener("keydown", function (e) { if (e.key === "Escape") closeAll(); });
   }
 
+  /* ── Labs menu, generated from labs.json ────────────────────────── */
+  function initLabsMenu() {
+    var list = document.querySelector(".nav-menu-list");
+    if (!list || list.dataset.labsBound) return;
+    list.dataset.labsBound = "1";
+    var first = list.querySelector("a");
+    var base = first ? first.getAttribute("href").replace(/#.*$/, "") : "labs.html";
+    fetch("labs.json").then(function (r) { return r.ok ? r.json() : { labs: [] }; })
+      .then(function (data) {
+        (data.labs || []).forEach(function (lab) {
+          var a = document.createElement("a");
+          a.href = base + "#lab-" + lab.id;
+          a.textContent = lab.title;
+          list.appendChild(a);
+        });
+      })
+      .catch(function () {});
+  }
+
   /* ── Scroll reveal ──────────────────────────────────────────────── */
   function initReveal() {
     var els = document.querySelectorAll(".reveal:not(.visible)");
@@ -159,6 +178,7 @@
   function boot() {
     initNav();
     initMenus();
+    initLabsMenu();
     initReveal();
     initCounters();
   }

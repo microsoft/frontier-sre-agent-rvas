@@ -471,6 +471,96 @@
           "file": "labs/02-sql-server-dba/challenges/09-build-your-own-sql-server-dba-agent.md"
         }
       ]
+    },
+    {
+      "id": "03-app-service-incident-response",
+      "title": "App Service Incident Response",
+      "summary": "Let Azure SRE Agent react to Azure Monitor alerts on a .NET API running on App Service with Cosmos DB, and investigate high CPU, a Cosmos DB network change and high latency.",
+      "accent": "#0ea5e9",
+      "order": 3,
+      "prefix": "RIR",
+      "highlights": [
+        "Alert to resolution",
+        "App Service + Cosmos DB",
+        "Review mode",
+        "Three fault types"
+      ],
+      "readme": "labs/03-app-service-incident-response/README.md",
+      "challenges": [
+        {
+          "n": 0,
+          "id": "00-deploy-and-preflight",
+          "title": "Deploy the Incident Lab",
+          "summary": "Deploy a .NET 10 API on App Service with Cosmos DB, monitoring, three alert rules and an Azure SRE Agent, then confirm the healthy baseline.",
+          "phase": "Setup",
+          "group": "Foundation",
+          "tags": [
+            "Terraform",
+            "App Service",
+            "Cosmos DB"
+          ],
+          "highlight": true,
+          "file": "labs/03-app-service-incident-response/challenges/00-deploy-and-preflight.md"
+        },
+        {
+          "n": 1,
+          "id": "01-connect-agent-and-alerts",
+          "title": "Connect the Agent to Alerts",
+          "summary": "Connect Azure Monitor as the incident platform, route three alerts to an App Service specialist through Review-mode response plans, and check the wiring by asking the agent.",
+          "phase": "Alert routing",
+          "group": "Foundation",
+          "tags": [
+            "Azure Monitor",
+            "response plans",
+            "Review mode"
+          ],
+          "highlight": false,
+          "file": "labs/03-app-service-incident-response/challenges/01-connect-agent-and-alerts.md"
+        },
+        {
+          "n": 2,
+          "id": "02-investigate-high-cpu",
+          "title": "Investigate High CPU",
+          "summary": "Start a CPU burn inside the API, let the High CPU alert fire, and review the agent's investigation and its proposed fix.",
+          "phase": "Incident",
+          "group": "Incidents",
+          "tags": [
+            "CPU",
+            "App Service plan"
+          ],
+          "highlight": false,
+          "file": "labs/03-app-service-incident-response/challenges/02-investigate-high-cpu.md"
+        },
+        {
+          "n": 3,
+          "id": "03-investigate-cosmos-public-access-disabled",
+          "title": "Investigate Cosmos DB Public Access Disabled",
+          "summary": "Disable public network access on the Cosmos DB account, let the health check alert fire, and review whether the agent finds the account change behind the failing probe.",
+          "phase": "Incident",
+          "group": "Incidents",
+          "tags": [
+            "Cosmos DB",
+            "health check",
+            "Activity Log"
+          ],
+          "highlight": false,
+          "file": "labs/03-app-service-incident-response/challenges/03-investigate-cosmos-public-access-disabled.md"
+        },
+        {
+          "n": 4,
+          "id": "04-investigate-high-latency",
+          "title": "Investigate High Latency",
+          "summary": "Add a delay inside the API's request path, let the High Latency alert fire, and review whether the agent proves the delay is in the app and not in Cosmos DB.",
+          "phase": "Incident",
+          "group": "Incidents",
+          "tags": [
+            "latency",
+            "Application Insights"
+          ],
+          "highlight": false,
+          "file": "labs/03-app-service-incident-response/challenges/04-investigate-high-latency.md"
+        }
+      ]
     }
   ]
 }
